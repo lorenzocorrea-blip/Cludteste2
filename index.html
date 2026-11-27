@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achados e Perdidos - Escola</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        form {
+            display: grid;
+            gap: 10px;
+            background: #f3f6f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        input, button {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #0f2c59;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #0f2c59;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sistema de Achados e Perdidos</h1>
+
+    <!-- Formulário de Cadastro [C - CREATE] -->
+
+    <form id="form-cadastro">
+
+        <h3>Cadastrar Novo Item Encontrado</h3>
+
+        <input type="text" id="titulo"
+            placeholder="Título do item (Ex: Garrafa azul)" required>
+
+        <input type="text" id="descricao"
+            placeholder="Descrição (Cor, marca, detalhes...)">
+
+        <input type="text" id="local_encontrado"
+            placeholder="Local encontrado (Ex: Quadra)" required>
+
+        <input type="date" id="data_encontro" required>
+
+        <button type="submit">Cadastrar Item</button>
+
+    </form>
+
+    <!-- Tabela de Listagem [R - READ / U - UPDATE / D - DELETE] -->
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <!-- O JavaScript vai preencher este tbody automaticamente -->
+
+        <tbody id="tabela-itens"></tbody>
+    </table>
+
+    <!-- Importa o JavaScript que faz as requisições para o Python -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
